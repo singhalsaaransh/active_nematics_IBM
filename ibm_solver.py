@@ -29,9 +29,8 @@ except ImportError:
     pb = None
 from _analysis_tools import build_run_path
 from _solver_tools import first_order_derivative as ddh
-
-from solver_fields import membraneField
-from solver_io_manager import IOManager
+from io_manager import IOManager
+from membrane import membraneField
 
 # ==================================================
 # 2D ACTIVE NEMATIC IMMERSED BOUNDARY SOLVER
@@ -914,8 +913,8 @@ def main():
     parser.add_argument(
         "-c",
         "--config",
-        default="solver_parameters.json",
-        help="Path to JSON parameter file (default: solver_parameters.json).",
+        default="parameters.json",
+        help="Path to JSON parameter file (default: parameters.json).",
     )
     parser.add_argument(
         "legacy_args",

@@ -15,10 +15,10 @@
 
 ```text
 .
-├── solver.py                  # ActiveIBMSolver PDE/IBM physics, RK2 loop & CLI
-├── solver_fields.py           # membraneField geometry, connectivity & stiffness
-├── solver_io_manager.py       # Batched HDF5 snapshot streaming & checkpoint loading
-├── solver_parameters.json     # Default simulation parameters
+├── ibm_solver.py              # ActiveIBMSolver PDE/IBM physics, RK2 loop & CLI
+├── membrane.py                # membraneField geometry, connectivity & stiffness
+├── io_manager.py              # Batched HDF5 snapshot streaming & checkpoint loading
+├── parameters.json            # Default simulation parameters
 ├── hpc_sweep.sh               # SLURM parameter sweep submission script
 └── utils/
     ├── _solver_tools.py       # Finite-difference, interpolation & Numba kernels
@@ -38,23 +38,23 @@
 
 ### Local Simulation
 
-Edit `solver_parameters.json` (set `"hpc": false`, `"folder"` to your output root, and physics/`MEMBRANE` settings; set `MEMBRANE.count = 0` for a membrane-free periodic box), then run from this directory:
+Edit `parameters.json` (set `"hpc": false`, `"folder"` to your output root, and physics/`MEMBRANE` settings; set `MEMBRANE.count = 0` for a membrane-free periodic box), then run from this directory:
 
 ```bash
-python3 solver.py
+python3 ibm_solver.py
 # or specify a custom config file:
-python3 solver.py -c path/to/parameters.json
+python3 ibm_solver.py -c path/to/parameters.json
 ```
 
 ### HPC Sweep (SLURM)
 
-Set `"hpc": true` in `solver_parameters.json`, configure sweep arrays in `hpc_sweep.sh`, and submit:
+Set `"hpc": true` in `parameters.json`, configure sweep arrays in `hpc_sweep.sh`, and submit:
 
 ```bash
 ./hpc_sweep.sh
 ```
 
-In HPC mode, `solver.py` reads positional arguments (`ensemble [W R | ACTIVITY]`), sets `X_SIZE = Y_SIZE = 4.5 * R` when `MEMBRANE.count != 0`, and writes outputs under `/work/saaransh/data/...`.
+In HPC mode, `ibm_solver.py` reads positional arguments (`ensemble [W R | ACTIVITY]`), sets `X_SIZE = Y_SIZE = 4.5 * R` when `MEMBRANE.count != 0`, and writes outputs under `/work/saaransh/data/...`.
 
 ---
 
